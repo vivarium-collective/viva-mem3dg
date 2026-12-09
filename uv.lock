@@ -2150,7 +2150,6 @@ dependencies = [
     { name = "numpy" },
     { name = "plotly" },
     { name = "process-bigraph" },
-    { name = "pymem3dg" },
     { name = "pypdf" },
     { name = "pyyaml" },
     { name = "scipy" },
@@ -2167,6 +2166,9 @@ dev = [
     { name = "bigraph-viz" },
     { name = "pytest" },
 ]
+engine = [
+    { name = "pymem3dg" },
+]
 
 [package.metadata]
 requires-dist = [
@@ -2179,7 +2181,7 @@ requires-dist = [
     { name = "numpy" },
     { name = "plotly" },
     { name = "process-bigraph", specifier = ">=0.0.10" },
-    { name = "pymem3dg", specifier = ">=0.0.7" },
+    { name = "pymem3dg", marker = "extra == 'engine'", specifier = ">=0.0.7" },
     { name = "pypdf", specifier = ">=4.0" },
     { name = "pytest", marker = "extra == 'dev'" },
     { name = "pyyaml" },
@@ -2189,7 +2191,7 @@ requires-dist = [
     { name = "viva-superpowers", git = "https://github.com/vivarium-collective/viva-superpowers.git?branch=main" },
     { name = "vivarium-workbench" },
 ]
-provides-extras = ["cli", "dev"]
+provides-extras = ["cli", "dev", "engine"]
 
 [[package]]
 name = "viva-superpowers"

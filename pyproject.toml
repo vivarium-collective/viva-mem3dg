@@ -12,7 +12,6 @@ dependencies = [
     "process-bigraph>=0.0.10",
     "bigraph-schema",
     "viva-superpowers",
-    "pymem3dg>=0.0.7",
     "numpy",
     "matplotlib",
     "scipy<1.15",
@@ -28,6 +27,14 @@ dependencies = [
 [project.optional-dependencies]
 cli = ["typer", "rich"]
 dev = ["pytest", "bigraph-viz"]
+# The native Mem3DG engine. Kept OUT of base dependencies because pymem3dg ships
+# no wheels (sdist-only) and its CMake build needs system libs (netcdf /
+# netcdf-cxx4) absent on CI runners — making it a base dep broke `uv sync` (and
+# the dashboard publish) before anything ran. pbg_mem3dg imports pymem3dg lazily,
+# inside Process methods only, so the package + the read-only publish snapshot
+# work without it; install `viva-mem3dg[engine]` (with the system libs present)
+# to actually run simulations.
+engine = ["pymem3dg>=0.0.7"]
 
 [tool.uv.sources]
 viva-superpowers = { git = "https://github.com/vivarium-collective/viva-superpowers.git", branch = "main" }
