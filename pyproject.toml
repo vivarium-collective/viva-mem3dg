@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "viva-mem3dg"
-version = "0.1.2"
+version = "0.1.3"
 description = "Process-bigraph wrapper for Mem3DG membrane mechanics simulator"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -35,6 +35,19 @@ dev = ["pytest", "bigraph-viz"]
 # work without it; install `viva-mem3dg[engine]` (with the system libs present)
 # to actually run simulations.
 engine = ["pymem3dg>=0.0.7"]
+
+# Native-engine provisioning manifest (viva ecosystem native-engine packaging
+# contract). Declares what RUNNING the engine needs, so the run / remote-run path
+# can provision it — the publish/report path never reads this. `extra` names the
+# optional-dependencies group that installs the engine; the `system_*` lists are
+# the OS packages pymem3dg's source build needs (it ships no wheels). Consumed by
+# viva_superpowers.package_audit.read_engine_manifest().
+[tool.viva.engine]
+extra = "engine"
+system_apt = ["libnetcdf-dev", "libnetcdf-c++4-dev"]
+system_brew = ["netcdf", "netcdf-cxx"]
+conda = ["netcdf-cxx4"]
+notes = "pymem3dg source-builds (sdist-only); needs NetCDF + netcdf-cxx4. Prefer a prebuilt wheel when one is available."
 
 [tool.uv.sources]
 viva-superpowers = { git = "https://github.com/vivarium-collective/viva-superpowers.git", branch = "main" }
